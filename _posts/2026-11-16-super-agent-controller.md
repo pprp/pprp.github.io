@@ -1,7 +1,7 @@
 ---
 layout: post
-title: 'Super-agent × Controller：当“完成”成为一种需要验证的声明'
-title_en: 'Super-agent × Controller: When “Done” Becomes a Claim to Verify'
+title: '第二控制回路：Super-Agent 系统中的 Controller 引导验证'
+title_en: 'The Second Control Loop: Controller-Guided Verification in Super-Agent Systems'
 date: 2026-11-16 00:00:00 +0800
 last_modified_at: 2026-11-16 00:00:00 +0800
 author: pprp
@@ -207,7 +207,7 @@ Super-agent 让 Agent 学会了在合适的时候做事、在合适的时候说�
 ```bibtex
 @misc{dong2026superagentcontroller,
     author = {Dong, Peijie},
-    title = {Super-agent × Controller：当“完成”成为一种需要验证的声明},
+    title = {The Second Control Loop: Controller-Guided Verification in Super-Agent Systems},
     year = {2026},
     month = nov,
     day = {16},
