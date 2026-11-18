@@ -4,6 +4,7 @@ title: "Writing"
 permalink: /blog/
 author_profile: false
 wide: true
+index_style: true
 ---
 
 {% assign featured_post = site.posts | first %}
@@ -11,8 +12,8 @@ wide: true
 
 <section class="content-index content-index--writing" data-content-filter>
   <header class="content-index__hero">
-    <p class="content-index__eyebrow">Writing</p>
-    <h1>Research notes, technical essays, and system-level thinking</h1>
+    <h1>Writing</h1>
+    <p class="content-index__summary">Research notes, technical essays, and system-level thinking</p>
     <p>
       Original essays around efficient LLMs, long-context systems, agent engineering,
       model compression, and AI-native product interfaces.

@@ -1,14 +1,15 @@
 ---
 layout: default
-title: "Production"
+title: "Projects"
 permalink: /production/
 author_profile: false
+index_style: true
 ---
 
 <div class="production">
-  <section class="production__hero">
-    <p class="production__eyebrow">Production</p>
-    <h1>Selected products and tools I built over the years</h1>
+  <section class="content-index__hero">
+    <h1>Projects</h1>
+    <p class="content-index__summary">Selected products and tools I built over the years</p>
     <p>
       This page collects projects across AI-native creation, markdown authoring, academic communication,
       annotation workflows, and desktop software. Some are polished products, others are compact tools built

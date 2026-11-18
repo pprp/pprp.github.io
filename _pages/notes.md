@@ -4,14 +4,15 @@ title: "Notes"
 permalink: /notes/
 author_profile: false
 wide: true
+index_style: true
 ---
 
 {% assign sorted_notes = site.notes | sort: "date" | reverse %}
 
 <section class="content-index content-index--notes" data-content-filter>
   <header class="content-index__hero">
-    <p class="content-index__eyebrow">Notes</p>
-    <h1>Primary-source reading notes for agent and systems work</h1>
+    <h1>Notes</h1>
+    <p class="content-index__summary">Primary-source reading notes for agent and systems work</p>
     <p>
       Chinese translations and structured reading notes from OpenAI, Anthropic,
       source-code readings, and engineering blogs.

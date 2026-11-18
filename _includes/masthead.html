@@ -1,15 +1,12 @@
 <div class="masthead">
   <div class="masthead__inner-wrap">
-    <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
-        <button><div class="navicon"></div></button>
-        <ul class="visible-links">
-          {% for link in site.data.navigation.main %}
-            <li class="masthead__menu-item"><a href="{{ link.url | relative_url }}">{{ link.title }}</a></li>
-          {% endfor %}
-        </ul>
-        <ul class="hidden-links hidden"></ul>
-      </nav>
-    </div>
+    <a class="masthead__brand" href="{{ "/" | relative_url }}" aria-label="{{ site.author.name | escape }} — Home">{{ site.author.name }}</a>
+    <nav class="masthead__menu" id="primary-navigation" aria-label="Main navigation">
+      <ul>
+        {% for link in site.data.navigation.main %}
+          <li class="masthead__menu-item"><a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
   </div>
 </div>

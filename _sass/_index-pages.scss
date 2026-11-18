@@ -1,0 +1,197 @@
+/* Shared index-page shell, deliberately separate from article typography. */
+.index-page {
+    --index-link: #346aaf;
+
+    #main {
+        max-width: 960px;
+        margin: 2rem auto;
+        padding: 0 2rem;
+        animation: none;
+    }
+
+    .page {
+        float: none;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .page .page__content {
+        max-width: none;
+        font-family: $serif;
+        overflow-wrap: anywhere;
+
+        a {
+            color: var(--index-link);
+
+            &:hover {
+                border-bottom-color: currentColor;
+            }
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible {
+            outline: 2px solid var(--index-link);
+            outline-offset: 4px;
+        }
+    }
+
+    .content-index,
+    .production {
+        --content-ink: #{$text-color};
+        --content-muted: #{$gray};
+        --content-line: #{$border-color};
+        --content-accent: var(--index-link);
+        max-width: none;
+    }
+
+    .content-index__hero {
+        margin-bottom: 0;
+        padding-bottom: 1.5rem;
+
+        h1 {
+            margin: 0 0 0.6rem;
+            padding: 0;
+            font-family: $serif;
+            font-size: 2rem;
+            font-weight: 500;
+            line-height: 1.3;
+
+            &::before {
+                display: none;
+            }
+        }
+
+        p {
+            max-width: 44rem;
+            margin: 0.5rem 0 0;
+            font-size: 0.95rem;
+        }
+
+        .content-index__summary {
+            color: var(--content-ink);
+            font-size: 1.05rem;
+        }
+    }
+
+    .content-index__toolbar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .content-index__search,
+    .content-index__filters,
+    .content-index__status,
+    .content-feature__label,
+    .content-feature__meta,
+    .content-card__meta,
+    .content-card__topics {
+        font-family: $sans-serif;
+    }
+
+    .content-index__search input,
+    .content-index__filters button {
+        border-radius: 4px;
+    }
+
+    .content-index__search span,
+    .content-index__filters button,
+    .content-index__status,
+    .content-card__meta,
+    .content-feature__meta > span {
+        font-weight: 400;
+    }
+
+    .content-list {
+        gap: 0;
+    }
+
+    .content-card {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.65rem;
+        padding: 1.5rem 0;
+        border: 0;
+        border-top: 1px solid var(--content-line);
+        border-radius: 0;
+        background: transparent;
+        transition: none;
+
+        &:hover {
+            transform: none;
+            box-shadow: none;
+        }
+    }
+
+    .content-card__main,
+    .content-card__main:hover {
+        border-bottom: 0;
+    }
+
+    .content-card[hidden],
+    .content-index__empty[hidden] {
+        display: none;
+    }
+
+    .content-card__main:hover h2 {
+        color: var(--index-link);
+    }
+
+    .content-card h2,
+    .content-feature h2 {
+        font-family: $serif;
+        font-size: 1.2rem;
+        font-weight: 600;
+        line-height: 1.5;
+    }
+
+    .content-card__topics {
+        justify-content: flex-start;
+    }
+
+    .content-card__topics span,
+    .content-feature__meta a {
+        min-height: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        font-size: 0.8rem;
+        font-weight: 400;
+    }
+
+    .content-card__topics,
+    .content-feature__meta {
+        gap: 0.4rem 1rem;
+    }
+
+    .content-feature__meta a:hover {
+        color: var(--index-link);
+        text-decoration: underline;
+    }
+
+    .publication-authors,
+    .publication-venue {
+        font-family: $sans-serif;
+    }
+
+    .publication-figure:hover img {
+        box-shadow: none;
+    }
+
+    @media (max-width: 600px) {
+        #main {
+            margin-top: 1.4rem;
+            padding: 0 1rem;
+        }
+
+        .content-index__hero h1 {
+            font-size: 1.8rem;
+        }
+    }
+
+    @media (pointer: coarse) {
+        .content-index__filters button {
+            min-height: 44px;
+        }
+    }
+}

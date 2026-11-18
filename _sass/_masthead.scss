@@ -1,71 +1,87 @@
-/* ==========================================================================
-   MASTHEAD
-   ========================================================================== */
-
+/* Shared navigation; all four modules stay visible without JavaScript. */
 .masthead {
-  position: sticky;
-  top: 0;
-  background-color: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid $border-color;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  -webkit-animation: intro 0.3s both;
-          animation: intro 0.3s both;
-  -webkit-animation-delay: 0.15s;
-          animation-delay: 0.15s;
-  z-index: 20;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.97);
+    border-bottom: 1px solid $border-color;
 
-  &__inner-wrap {
-    @include container;
-    @include clearfix;
-    padding: 1em;
-    font-family: $sans-serif-narrow;
-
-    @include breakpoint($x-large) {
-      max-width: $x-large;
+    &__inner-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0.75rem 2rem;
+        font-family: $sans-serif;
     }
 
-    nav {
-      z-index: 10;
+    &__brand {
+        flex-shrink: 0;
+        color: $text-color;
+        font-family: $serif;
+        font-size: 1.15rem;
+        text-decoration: none;
     }
 
-    a {
-      text-decoration: none;
-      transition: color 0.2s ease;
-
-      &:hover {
-        color: $primary-color;
-      }
+    &__menu ul {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
     }
-  }
+
+    &__menu-item {
+        margin: 0;
+        white-space: nowrap;
+
+        a {
+            display: block;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid transparent;
+            color: $gray;
+            font-size: 0.85rem;
+            text-decoration: none;
+
+            &:hover,
+            &[aria-current] {
+                color: #346aaf;
+                border-bottom-color: currentColor;
+            }
+        }
+    }
+
+    a:focus-visible {
+        outline: 2px solid #346aaf;
+        outline-offset: 4px;
+    }
+
+    @media (max-width: 600px) {
+        &__inner-wrap {
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            padding: 0.6rem 1rem 0.25rem;
+        }
+
+        &__menu {
+            width: 100%;
+
+            ul {
+                justify-content: space-between;
+                gap: 0.5rem;
+            }
+        }
+    }
+
+    @media (pointer: coarse) {
+        a {
+            display: flex;
+            align-items: center;
+            min-height: 44px;
+            min-width: 44px;
+        }
+    }
 }
-
-.masthead__menu {
-
-  ul {
-    margin: 0;
-    padding: 0;
-    clear: both;
-    list-style-type: none;
-  }
-}
-
-.masthead__menu-home-item {
-  @include breakpoint($medium) {
-    display: block !important;
-  }
-  display: none !important;
-}
-
-.masthead__menu-item {
-  display: block;
-  list-style-type: none;
-  white-space: nowrap;
-
-  &--lg {
-    padding-right: 2em;
-    font-weight: 700;
-  }
-}
-
-

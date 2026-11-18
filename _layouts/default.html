@@ -9,7 +9,7 @@ layout: compress
     {% include head/custom.html %}
   </head>
 
-  <body{% if page.homepage_style == 'bookish' %} class="home-bookish"{% endif %}>
+  <body{% if page.homepage_style == 'bookish' %} class="home-bookish index-page"{% elsif page.index_style %} class="index-page"{% endif %}>
 
     {% include browser-upgrade.html %}
     {% include masthead.html %}
