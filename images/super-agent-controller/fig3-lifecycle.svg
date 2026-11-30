@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" font-family="PingFang SC, -apple-system, Helvetica Neue, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker>
+  </defs>
+  <rect width="1200" height="520" fill="#fff"/>
+  <style>
+    .box{fill:#f6f7f9;stroke:#d0d7de;stroke-width:1.5}
+    .key{fill:#eef3ff;stroke:#4d6bfe;stroke-width:2.5}
+    .t{font-size:19px;font-weight:600;fill:#1f2328}
+    .s{font-size:15px;fill:#57606a}
+    .l{font-size:14px;fill:#57606a}
+    .ln{stroke:#57606a;stroke-width:1.6;fill:none}
+  </style>
+  <rect x="40" y="180" width="180" height="80" rx="10" class="box"/>
+  <text x="130" y="215" text-anchor="middle" class="t">Worker 交付</text>
+  <text x="130" y="240" text-anchor="middle" class="s">结果或提问</text>
+
+  <rect x="270" y="180" width="180" height="80" rx="10" class="key"/>
+  <text x="360" y="215" text-anchor="middle" class="t">关口扣住</text>
+  <text x="360" y="240" text-anchor="middle" class="s">暂不发给人</text>
+
+  <rect x="500" y="180" width="200" height="80" rx="10" class="box"/>
+  <text x="600" y="215" text-anchor="middle" class="t">Controller 审查</text>
+  <text x="600" y="240" text-anchor="middle" class="s">只读取证 · 限时</text>
+
+  <rect x="500" y="320" width="200" height="80" rx="10" class="box" stroke-dasharray="6 5"/>
+  <text x="600" y="355" text-anchor="middle" class="t">Personal 兜底</text>
+  <text x="600" y="380" text-anchor="middle" class="s">仅在超时 · 全部记录</text>
+
+  <circle cx="745" cy="220" r="6" fill="#57606a"/>
+
+  <rect x="800" y="40" width="360" height="80" rx="10" class="box"/>
+  <text x="980" y="75" text-anchor="middle" class="t">通过 → 发给人</text>
+  <text x="980" y="100" text-anchor="middle" class="s">人只收到一次结果</text>
+  <rect x="800" y="150" width="360" height="80" rx="10" class="box"/>
+  <text x="980" y="185" text-anchor="middle" class="t">需要人决定 → 转给人</text>
+  <text x="980" y="210" text-anchor="middle" class="s">变成一个明确的问题</text>
+  <rect x="800" y="260" width="360" height="80" rx="10" class="box"/>
+  <text x="980" y="295" text-anchor="middle" class="t">可以修 → 退回 Worker</text>
+  <text x="980" y="320" text-anchor="middle" class="s">以跟进消息送达</text>
+
+  <path d="M220 220 H262" class="ln" marker-end="url(#a)"/>
+  <path d="M450 220 H492" class="ln" marker-end="url(#a)"/>
+  <path d="M700 220 H739" class="ln"/>
+  <path d="M600 260 V312" class="ln" stroke-dasharray="6 5" marker-end="url(#a)"/>
+  <text x="612" y="292" class="l">超时</text>
+  <path d="M700 360 H745 V226" class="ln" stroke-dasharray="6 5"/>
+  <path d="M745 220 C770 220 770 80 792 80" class="ln" marker-end="url(#a)"/>
+  <path d="M745 220 C770 220 770 190 792 190" class="ln" marker-end="url(#a)"/>
+  <path d="M745 220 C770 220 770 300 792 300" class="ln" marker-end="url(#a)"/>
+
+  <path d="M980 340 V450 H130 V268" class="ln" stroke-dasharray="6 5" marker-end="url(#a)"/>
+  <text x="555" y="440" text-anchor="middle" class="l">Worker 修改后再次交付，回到关口</text>
+
+  <text x="40" y="500" class="l">实线：主路径　虚线：返工与兜底　任何时刻，人的 stop 都优先于监督动作；监督失效时结果原样放行。</text>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="PingFang SC, -apple-system, Helvetica Neue, sans-serif">
+  <rect width="1200" height="560" fill="#fff"/>
+  <style>
+    .ti{font-size:20px;font-weight:600;fill:#1f2328}
+    .l{font-size:15px;fill:#57606a}
+    .v{font-size:14px;fill:#1f2328}
+    .g{stroke:#eaeef2;stroke-width:1}
+    .ax{stroke:#1f2328;stroke-width:1.2}
+  </style>
+  <text x="600" y="38" text-anchor="middle" class="ti">同一组场景下，人收到的消息与需处理事项</text>
+  <!-- 左图：消息数 每场景 ; y: 0..4 -> 440..140 (75px/unit) -->
+  <g transform="translate(0,0)">
+    <text x="330" y="80" text-anchor="middle" class="l">每个场景的消息数</text>
+    <line x1="90" y1="140" x2="590" y2="140" class="g"/><line x1="90" y1="215" x2="590" y2="215" class="g"/><line x1="90" y1="290" x2="590" y2="290" class="g"/><line x1="90" y1="365" x2="590" y2="365" class="g"/>
+    <text x="78" y="445" text-anchor="end" class="l">0</text><text x="78" y="370" text-anchor="end" class="l">1</text><text x="78" y="295" text-anchor="end" class="l">2</text><text x="78" y="220" text-anchor="end" class="l">3</text><text x="78" y="145" text-anchor="end" class="l">4</text>
+    <line x1="90" y1="440" x2="590" y2="440" class="ax"/><line x1="90" y1="120" x2="90" y2="440" class="ax"/>
+    <!-- S1 2/2 -->
+    <rect x="110" y="290" width="30" height="150" fill="#8c959f"/><rect x="144" y="290" width="30" height="150" fill="#4d6bfe"/>
+    <text x="142" y="466" text-anchor="middle" class="l">简单 PR</text>
+    <!-- S2 3/2 -->
+    <rect x="210" y="215" width="30" height="225" fill="#8c959f"/><rect x="244" y="290" width="30" height="150" fill="#4d6bfe"/>
+    <text x="242" y="466" text-anchor="middle" class="l">可回答的问题</text>
+    <!-- S3 4/3 -->
+    <rect x="310" y="140" width="30" height="300" fill="#8c959f"/><rect x="344" y="215" width="30" height="225" fill="#4d6bfe"/>
+    <text x="342" y="466" text-anchor="middle" class="l">需人选择</text>
+    <!-- S4 1/1 -->
+    <rect x="410" y="365" width="30" height="75" fill="#8c959f"/><rect x="444" y="365" width="30" height="75" fill="#4d6bfe"/>
+    <text x="442" y="466" text-anchor="middle" class="l">人中途停止</text>
+    <!-- S6 1/1 -->
+    <rect x="510" y="365" width="30" height="75" fill="#8c959f"/><rect x="544" y="365" width="30" height="75" fill="#4d6bfe"/>
+    <text x="542" y="466" text-anchor="middle" class="l">问整体进展</text>
+  </g>
+  <!-- 右图：合计 ; y: 0..12 -> 440..140 (25px/unit) -->
+  <g>
+    <text x="905" y="80" text-anchor="middle" class="l">合计</text>
+    <line x1="700" y1="140" x2="1110" y2="140" class="g"/><line x1="700" y1="240" x2="1110" y2="240" class="g"/><line x1="700" y1="340" x2="1110" y2="340" class="g"/>
+    <text x="688" y="445" text-anchor="end" class="l">0</text><text x="688" y="345" text-anchor="end" class="l">4</text><text x="688" y="245" text-anchor="end" class="l">8</text><text x="688" y="145" text-anchor="end" class="l">12</text>
+    <line x1="700" y1="440" x2="1110" y2="440" class="ax"/><line x1="700" y1="120" x2="700" y2="440" class="ax"/>
+    <rect x="750" y="165" width="60" height="275" fill="#8c959f"/><text x="780" y="157" text-anchor="middle" class="v">11</text>
+    <rect x="816" y="215" width="60" height="225" fill="#4d6bfe"/><text x="846" y="207" text-anchor="middle" class="v">9</text>
+    <text x="813" y="466" text-anchor="middle" class="l">收到的消息</text>
+    <rect x="950" y="315" width="60" height="125" fill="#8c959f"/><text x="980" y="307" text-anchor="middle" class="v">5</text>
+    <rect x="1016" y="340" width="60" height="100" fill="#4d6bfe"/><text x="1046" y="332" text-anchor="middle" class="v">4</text>
+    <text x="1013" y="466" text-anchor="middle" class="l">需人处理的事项</text>
+  </g>
+  <rect x="420" y="505" width="18" height="18" fill="#8c959f"/><text x="446" y="520" class="l">原生 Super-agent</text>
+  <rect x="640" y="505" width="18" height="18" fill="#4d6bfe"/><text x="666" y="520" class="l">Super-agent + Controller</text>
+</svg>

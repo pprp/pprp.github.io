@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" font-family="PingFang SC, -apple-system, Helvetica Neue, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4d6bfe"/></marker>
+  </defs>
+  <rect width="1200" height="470" fill="#fff"/>
+  <style>
+    .box{fill:#f6f7f9;stroke:#d0d7de;stroke-width:1.5}
+    .key{fill:#eef3ff;stroke:#4d6bfe;stroke-width:2.2}
+    .h{font-size:20px;font-weight:600;fill:#1f2328}
+    .t{font-size:17px;font-weight:600;fill:#1f2328}
+    .s{font-size:15px;fill:#57606a}
+    .ln{stroke:#57606a;stroke-width:1.5;fill:none}
+    .lnb{stroke:#4d6bfe;stroke-width:1.5;fill:none}
+  </style>
+  <text x="40" y="40" class="h">(a) 只有执行面：并行产出，串行验收</text>
+  <text x="640" y="40" class="h">(b) 加入监督面：大部分验收在关口内完成</text>
+  <line x1="600" y1="20" x2="600" y2="450" stroke="#eaeef2" stroke-width="1.5"/>
+
+  <!-- left -->
+  <g>
+    <rect x="40" y="70" width="120" height="44" rx="8" class="box"/><text x="100" y="98" text-anchor="middle" class="t">Worker 1</text>
+    <rect x="40" y="130" width="120" height="44" rx="8" class="box"/><text x="100" y="158" text-anchor="middle" class="t">Worker 2</text>
+    <rect x="40" y="190" width="120" height="44" rx="8" class="box"/><text x="100" y="218" text-anchor="middle" class="t">Worker 3</text>
+    <rect x="40" y="250" width="120" height="44" rx="8" class="box"/><text x="100" y="278" text-anchor="middle" class="t">Worker 4</text>
+    <rect x="40" y="310" width="120" height="44" rx="8" class="box"/><text x="100" y="338" text-anchor="middle" class="t">Worker N</text>
+    <circle cx="430" cy="212" r="56" class="box"/>
+    <text x="430" y="208" text-anchor="middle" class="t">人</text>
+    <text x="430" y="232" text-anchor="middle" class="s">逐一验收</text>
+    <path d="M160 92 C260 92 300 190 368 200" class="ln" marker-end="url(#a)"/>
+    <path d="M160 152 C260 152 300 200 368 206" class="ln" marker-end="url(#a)"/>
+    <path d="M160 212 H368" class="ln" marker-end="url(#a)"/>
+    <path d="M160 272 C260 272 300 224 368 218" class="ln" marker-end="url(#a)"/>
+    <path d="M160 332 C260 332 300 234 368 224" class="ln" marker-end="url(#a)"/>
+    <text x="40" y="400" class="s">每个结果、每个问题都要经过人。</text>
+    <text x="40" y="425" class="s">Worker 越多，人越像一条单线程的质检流水线。</text>
+  </g>
+
+  <!-- right -->
+  <g>
+    <rect x="640" y="70" width="110" height="44" rx="8" class="box"/><text x="695" y="98" text-anchor="middle" class="t">Worker 1</text>
+    <rect x="640" y="130" width="110" height="44" rx="8" class="box"/><text x="695" y="158" text-anchor="middle" class="t">Worker 2</text>
+    <rect x="640" y="190" width="110" height="44" rx="8" class="box"/><text x="695" y="218" text-anchor="middle" class="t">Worker 3</text>
+    <rect x="640" y="250" width="110" height="44" rx="8" class="box"/><text x="695" y="278" text-anchor="middle" class="t">Worker 4</text>
+    <rect x="640" y="310" width="110" height="44" rx="8" class="box"/><text x="695" y="338" text-anchor="middle" class="t">Worker N</text>
+    <g>
+      <rect x="780" y="70" width="44" height="44" rx="8" class="key"/><text x="802" y="99" text-anchor="middle" class="t" fill="#4d6bfe">C</text>
+      <rect x="780" y="130" width="44" height="44" rx="8" class="key"/><text x="802" y="159" text-anchor="middle" class="t" fill="#4d6bfe">C</text>
+      <rect x="780" y="190" width="44" height="44" rx="8" class="key"/><text x="802" y="219" text-anchor="middle" class="t" fill="#4d6bfe">C</text>
+      <rect x="780" y="250" width="44" height="44" rx="8" class="key"/><text x="802" y="279" text-anchor="middle" class="t" fill="#4d6bfe">C</text>
+      <rect x="780" y="310" width="44" height="44" rx="8" class="key"/><text x="802" y="339" text-anchor="middle" class="t" fill="#4d6bfe">C</text>
+    </g>
+    <path d="M750 92 H776" class="ln"/><path d="M750 152 H776" class="ln"/><path d="M750 212 H776" class="ln"/><path d="M750 272 H776" class="ln"/><path d="M750 332 H776" class="ln"/>
+    <path d="M802 70 C802 56 735 56 735 68" class="lnb" stroke-dasharray="4 4" marker-end="url(#b)"/>
+    <path d="M802 250 C802 238 735 238 735 248" class="lnb" stroke-dasharray="4 4" marker-end="url(#b)"/>
+    <circle cx="1040" cy="212" r="56" class="box"/>
+    <text x="1040" y="208" text-anchor="middle" class="t">人</text>
+    <text x="1040" y="232" text-anchor="middle" class="s">只看必要的</text>
+    <path d="M824 152 C900 152 930 200 978 206" class="ln" marker-end="url(#a)"/>
+    <path d="M824 212 H978" class="ln" marker-end="url(#a)"/>
+    <text x="640" y="400" class="s">每个任务的 Controller (C) 先答掉、退回掉能处理的部分（蓝色虚线）。</text>
+    <text x="640" y="425" class="s">到达人的，只剩审过的结果和真正需要人决定的问题。</text>
+  </g>
+</svg>

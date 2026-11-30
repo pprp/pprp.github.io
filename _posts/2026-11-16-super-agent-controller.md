@@ -20,7 +20,7 @@ Super-agent 解决的是“人管理 Agent”的问题。在它之前，人要�
 
 于是系统的瓶颈从“分派”转移到了“验收”。Worker 可以有十个，验收者只有一个人。这和 Amdahl 定律描述的情况类似：系统中只要还有一段串行环节，并行部分做得再快，整体也会被它卡住。更糟的是，这段串行环节消耗的正是 Super-agent 最想节省的东西——人的注意力。
 
-![执行并行，验收串行](../../images/super-agent-controller/fig01-bottleneck.png)
+![执行并行，验收串行](../../images/super-agent-controller/fig-bottleneck.svg)
 
 *图 1：(a) 只有执行面时，所有结果和问题都汇聚到人；(b) 加入监督面后，每个任务的 Controller 先处理能处理的部分，到达人的只剩审过的结果和真正需要人决定的问题。*
 
@@ -34,7 +34,7 @@ Super-agent 解决的是“人管理 Agent”的问题。在它之前，人要�
 
 本文介绍我们在 Super-agent 之上构建的**监督面**。它与原有的执行面共同组成一个系统：执行面负责把事做完，监督面负责在结果交给人之前，先验证这个“完成”。
 
-![交付之前，Controller 先替人看一眼](../../images/super-agent-controller/fig02-scenario.png)
+![交付之前，Controller 先替人看一眼](../../images/super-agent-controller/fig1-scenario.svg)
 
 *图 2：一个典型场景。Worker 第一次交付漏了一项要求，Controller 在交付前发现并退回。Worker 修改后通过复查，人最终只收到一条消息。*
 
@@ -42,7 +42,7 @@ Super-agent 解决的是“人管理 Agent”的问题。在它之前，人要�
 
 “加一个审查者”听起来简单，真正的问题是：放在哪里？我们比较了四种位置。
 
-![审查者的四种位置](../../images/super-agent-controller/fig03-placement.png)
+![审查者的四种位置](../../images/super-agent-controller/fig-placement.svg)
 
 *图 3：审查者的四种位置。前三种都有结构性的缺陷，我们选择了第四种：在交付边界上，由独立的 Controller 审查。*
 
@@ -62,7 +62,7 @@ Super-agent 解决的是“人管理 Agent”的问题。在它之前，人要�
 
 ## 3. 整体架构
 
-![整体系统架构](../../images/super-agent-controller/fig04-architecture.png)
+![整体系统架构](../../images/super-agent-controller/fig2-architecture.svg)
 
 *图 4：整体架构。上半部分是原生 Super-agent，下半部分是可插拔的监督面，两者只经由交付关口 [5] 相连。*
 
@@ -99,7 +99,7 @@ Controller 与任务一一对应，Personal 与项目一一对应。这与 Super
 
 从控制的角度看，加入监督面之后，系统从一个回路变成了三个嵌套的回路。
 
-![三层嵌套的控制回路](../../images/super-agent-controller/fig05-loops.png)
+![三层嵌套的控制回路](../../images/super-agent-controller/fig-loops.svg)
 
 *图 5：内环修正单个任务的偏差；中环处理内环来不及处理、或需要跨任务视野的事；外环由人设定目标、做取舍。越靠内，反应越快、视野越窄、权力越小。*
 
@@ -115,7 +115,7 @@ Controller 与任务一一对应，Personal 与项目一一对应。这与 Super
 
 监督面会替人做判断，所以它必须有清晰的边界。我们沿用 Super-agent 的一条原则：**提示词承载判断，代码承载不变量。** “这个结果是否满足需求”是判断，交给模型；“谁能做什么、什么时候必须放行”是不变量，由代码保证。
 
-![一次交付的生命周期](../../images/super-agent-controller/fig06-lifecycle.png)
+![一次交付的生命周期](../../images/super-agent-controller/fig3-lifecycle.svg)
 
 *图 6：结果在关口被扣住，由 Controller 限时审查，走向三种结论之一。Controller 超时时由 Personal 兜底；监督整体失效时，结果原样放行。*
 
@@ -140,7 +140,7 @@ Controller 与任务一一对应，Personal 与项目一一对应。这与 Super
 
 Super-agent 对待主动行为的态度是“先窄后宽，先只记录”：一条新的规则先只记录它会做什么，人确认这些记录合理后，才让它真正行动。监督面替人做判断，同样需要先赢得信任。我们把它的接管分为四级。
 
-![逐级放权](../../images/super-agent-controller/fig07-rollout.png)
+![逐级放权](../../images/super-agent-controller/fig4-rollout.svg)
 
 *图 7：监督对交付的影响逐级增加。每一级都能看到下一级“会怎么做”，再决定是否升级。*
 
@@ -150,7 +150,7 @@ Super-agent 对待主动行为的态度是“先窄后宽，先只记录”：�
 
 Super-agent 用“人的注意力”衡量每一个设计。我们用同一把尺子：在同一组场景、同一组模型下，分别运行原生 Super-agent 和加入监督面的版本，统计人在会话中收到的消息数和需要处理的事项数。
 
-![注意力对比](../../images/super-agent-controller/fig08-attention.png)
+![注意力对比](../../images/super-agent-controller/fig5-attention.svg)
 
 *图 8：六个场景下的对比（“人合并 PR”场景双方都没有额外消息，未在左图列出）。*
 
